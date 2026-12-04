@@ -40,6 +40,12 @@ The board roster and the events calendar come from the Board and Events tabs of 
 
 If the Sheet is down or returns something unexpected, the site falls back to the board and events saved in `data/sheets-snapshot.json` (captured October 26, 2026). When the roster changes a lot, replace that snapshot with a fresh export. It is a fallback, not a second place to edit.
 
+### Board resumes
+
+Add a `Resume URL` column to the **Board** tab. Board members can upload their resume PDF to Google Drive, enable **Anyone with the link → Viewer** for the resume they want on the public website, and paste the full sharing URL into their own row. Use a plain URL, rather than a file chip or a `HYPERLINK` formula with a display label, so the published CSV contains the link. Other publicly accessible HTTP(S) resume links also work.
+
+Click a board member's card to open their bio. When their row has a valid resume URL, a short **Resume** link appears directly below their name and opens in a new tab. Blank or invalid URLs leave the bio unchanged. Updates use the same spreadsheet refresh timing as the roster; no website redeploy is needed. Test with a dummy PDF locally before adding real resumes, and do not attach dummy files to real members on the live sheet.
+
 Everything else is in the repo. Page copy is written directly in `app/(club)/page.tsx`, `app/(club)/events/page.tsx` and `app/(club)/projects/page.tsx`. The project list is `data/projects.json`; add or retire a venture team there. Edit, push to `main`, and Vercel redeploys.
 
 The contact email defaults to `eiec.at.ucsd@gmail.com` in `lib/settings.ts`; set `NEXT_PUBLIC_CONTACT_EMAIL` and redeploy to change it. Gallery photos go in `public/photos/`, with their filenames listed in `data/photos.json`.
